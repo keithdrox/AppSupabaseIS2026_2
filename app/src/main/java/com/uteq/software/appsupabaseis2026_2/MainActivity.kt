@@ -93,7 +93,7 @@ class MainActivity : AppCompatActivity() {
                         "correo" to it.correo.orEmpty(),
                         "telefono" to it.telefono.orEmpty(),
                         "foto" to it.foto.orEmpty(),
-                        "paralelo" to "Paralelo ${it.paralelo.orEmpty()}"
+                        "paralelo" to it.paralelo.orEmpty()
                     )
                 }
                 val adapter = SimpleAdapter(
@@ -103,6 +103,14 @@ class MainActivity : AppCompatActivity() {
                 )
                 adapter.viewBinder = SimpleAdapter.ViewBinder { view, data, _ ->
                     when (view.id) {
+                        R.id.txtNombre -> {
+                            val textView = view as? TextView ?: return@ViewBinder false
+                            val raw = data?.toString().orEmpty()
+                            textView.text = raw.lowercase().split(" ").joinToString(" ") { word ->
+                                word.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+                            }
+                            true
+                        }
                         R.id.imgFoto -> {
                             val imageView = view as? ImageView ?: return@ViewBinder false
                             val url = (data as? String)?.trim()

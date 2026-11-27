@@ -2,6 +2,11 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="40dp"
-    android:gravity="center"
-    android:text="Lista de alumnos"
-    android:textStyle="bold" />
+    android:gravity="start|center_vertical"
+    android:letterSpacing="0.08"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:text="LISTA DE ALUMNOS"
+    android:textColor="@color/gris_texto"
+    android:textSize="12sp"
+    android:textStyle="normal" />
